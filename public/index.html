@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Internet Speed Test</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Internet Speed Test</h1>
+        <p class="subtitle">Self-hosted download, upload, and latency tester</p>
+      </header>
+
+      <section class="controls">
+        <div class="row">
+          <button id="startBtn" class="primary">Start Test</button>
+          <button id="stopBtn" class="secondary" disabled>Stop</button>
+        </div>
+        <details>
+          <summary>Advanced settings</summary>
+          <div class="grid">
+            <label>
+              Download duration (s)
+              <input id="downloadSeconds" type="number" min="3" max="120" value="10" />
+            </label>
+            <label>
+              Download parallel streams
+              <input id="downloadStreams" type="number" min="1" max="16" value="4" />
+            </label>
+            <label>
+              Upload duration (s)
+              <input id="uploadSeconds" type="number" min="3" max="120" value="10" />
+            </label>
+            <label>
+              Upload parallel streams
+              <input id="uploadStreams" type="number" min="1" max="16" value="4" />
+            </label>
+            <label>
+              Upload payload size (MiB)
+              <input id="uploadSizeMiB" type="number" min="1" max="64" value="8" />
+            </label>
+          </div>
+        </details>
+      </section>
+
+      <section class="results">
+        <div class="cards">
+          <div class="card">
+            <div class="label">Latency</div>
+            <div class="value"><span id="latencyValue">—</span> ms</div>
+            <div class="sublabel">Jitter: <span id="jitterValue">—</span> ms</div>
+          </div>
+          <div class="card">
+            <div class="label">Download</div>
+            <div class="value"><span id="downloadMbps">—</span> Mbps</div>
+            <div class="sublabel">Progress: <span id="downloadProgress">0</span>%</div>
+          </div>
+          <div class="card">
+            <div class="label">Upload</div>
+            <div class="value"><span id="uploadMbps">—</span> Mbps</div>
+            <div class="sublabel">Progress: <span id="uploadProgress">0</span>%</div>
+          </div>
+        </div>
+
+        <div class="meta">
+          <div>Server: <code id="serverAddress">loading…</code></div>
+          <div>Your IP: <code id="clientIp">loading…</code></div>
+        </div>
+      </section>
+
+      <footer>
+        <small>Runs locally on this server. Results depend on your network path.</small>
+      </footer>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

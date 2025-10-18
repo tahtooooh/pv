@@ -1,0 +1,27 @@
+{
+  "name": "internet-speed-test",
+  "version": "1.0.0",
+  "description": "Self-hosted internet speed test (download/upload/latency)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon --quiet server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tahtooooh/pv.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/tahtooooh/pv/issues"
+  },
+  "homepage": "https://github.com/tahtooooh/pv#readme",
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
