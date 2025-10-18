@@ -1,23 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Teacher Sign-In</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet Speed Test</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="container">
-    <h1>signature professeur</h1>
-    <form id="signForm">
-      <input type="text" id="teacherName" placeholder="Enter your name" required />
-      <button type="submit">effectuer</button>
-    </form>
+    <div class="container">
+        <header>
+            <h1>Internet Speed Test</h1>
+            <p>Test your download speed, upload speed, and ping</p>
+        </header>
 
-    <h2>professeurs deja signées</h2>
-    <ul id="signedList"></ul>
-  </div>
+        <main>
+            <div class="speed-test-container">
+                <div class="test-button-container">
+                    <button id="startTest" class="test-button">
+                        <span class="button-text">Start Speed Test</span>
+                        <div class="loading-spinner" style="display: none;"></div>
+                    </button>
+                </div>
 
-  <script src="script.js"></script>
+                <div class="results-container" id="resultsContainer" style="display: none;">
+                    <div class="result-card">
+                        <div class="result-icon">📡</div>
+                        <div class="result-value" id="pingValue">--</div>
+                        <div class="result-label">Ping (ms)</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-icon">⬇️</div>
+                        <div class="result-value" id="downloadValue">--</div>
+                        <div class="result-label">Download (Mbps)</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-icon">⬆️</div>
+                        <div class="result-value" id="uploadValue">--</div>
+                        <div class="result-label">Upload (Mbps)</div>
+                    </div>
+                </div>
+
+                <div class="progress-container" id="progressContainer" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">Preparing test...</div>
+                </div>
+
+                <div class="test-details" id="testDetails" style="display: none;">
+                    <h3>Test Details</h3>
+                    <div class="detail-item">
+                        <span class="detail-label">Test Server:</span>
+                        <span class="detail-value" id="serverLocation">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Test Duration:</span>
+                        <span class="detail-value" id="testDuration">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Connection Quality:</span>
+                        <span class="detail-value" id="connectionQuality">--</span>
+                    </div>
+                </div>
+
+                <div class="history-container" id="historyContainer" style="display: none;">
+                    <h3>Test History</h3>
+                    <div class="history-list" id="historyList"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>This speed test measures your actual internet connection speed</p>
+            <p>For best results, close other applications and ensure a stable connection</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
